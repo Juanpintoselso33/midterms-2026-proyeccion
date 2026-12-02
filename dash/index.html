@@ -3,74 +3,75 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Midterms 2026 en vivo</title>
-<meta name="description" content="Proyección en vivo de las elecciones de medio término de EE.UU. 2026: Senado, Cámara de Representantes y gobernaciones.">
+<title data-i="title">Midterms 2026 en vivo</title>
+<meta name="description" data-ia="content:desc" content="Proyección en vivo de las elecciones de medio término de EE.UU. 2026: Senado, Cámara de Representantes y gobernaciones.">
 <link rel="stylesheet" href="lib/leaflet.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2060">
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <div class="brand"><i></i>Midterms 2026 <span>· en vivo</span></div>
-    <nav class="navl" aria-label="Secciones">
-      <a href="#resumen">Control</a><a href="#evolucion">Evolución</a><a href="#carreras">Carreras</a><a href="#mapas">Mapas</a><a href="previa.html#pronosticos">Pronósticos</a><a href="previa.html#encuestas">Encuestas</a><a href="previa.html#participacion">Participación</a>
+    <div class="brand"><i></i>Midterms 2026 <span data-i="brand_live">· en vivo</span></div>
+    <nav class="navl" aria-label="Secciones" data-ia="aria-label:nav_aria">
+      <a href="./" class="on" aria-current="page" data-i="nav_live">En vivo</a><a href="previa.html#pronosticos" data-i="nav_fc">Pronósticos</a><a href="previa.html#encuestas" data-i="nav_polls">Encuestas</a><a href="previa.html#participacion" data-i="nav_turnout">Participación</a>
     </nav>
-    <div class="live" id="live"><span class="dot"></span><span class="lt" id="liveTxt">Cargando…</span></div>
-    <button class="ibtn" id="themeBtn" type="button" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro / oscuro">◐</button>
+    <div class="live" id="live"><span class="dot"></span><span class="lt" id="liveTxt">Cargando…</span><span class="ltc" id="liveMin"></span></div>
+    <div class="lang" role="group" aria-label="Idioma" data-ia="aria-label:lang_aria"><button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button></div>
+    <button class="ibtn" id="themeBtn" type="button" aria-label="Cambiar entre modo claro y oscuro" title="Modo claro / oscuro" data-ia="aria-label:theme_aria;title:theme_title">◐</button>
   </div>
 </header>
 
 <main class="wrap">
+  <div class="errbox" id="errbox" role="alert"></div>
   <section class="hero" id="resumen">
-    <div class="kick">Martes 3 de noviembre de 2026</div>
-    <h1>Quién se queda con el Congreso de EE.UU.</h1>
-    <p class="sub">Proyección en vivo de la elección de medio término: probabilidad de control de cada partido, bancas esperadas con su rango al 90 % y cómo se mueve a medida que entra el conteo. Siempre los dos lados: Demócratas (e independientes aliados) y Republicanos.</p>
+    <div class="kick" data-i="kick">Martes 3 de noviembre de 2026</div>
+    <h1 data-i="h1">Quién se queda con el Congreso de EE.UU.</h1>
+    <p class="sub" data-i="sub">Proyección en vivo de la elección de medio término: probabilidad de control de cada partido, bancas esperadas con su rango al 90 % y cómo se mueve a medida que entra el conteo. Siempre los dos lados: Demócratas y Republicanos. Los independientes (como Osborn en Nebraska) no se suman a ninguna mayoría; en cada carrera, D/I es el demócrata o el independiente que compite contra el republicano.</p>
     <div class="srcnote" id="srcnote"></div>
-    <div class="errbox" id="errbox" role="alert"></div>
     <div class="chambers" id="chambers"></div>
   </section>
 
   <section class="block" id="evolucion">
     <div class="head">
-      <div><h2>Evolución de la proyección</h2><p class="hint">Cada punto es una corrida del modelo. Se muestran los dos partidos a la vez.</p></div>
+      <div><h2 data-i="evo_h">Evolución de la proyección</h2><p class="hint" data-i="evo_hint">Cada punto es una corrida del modelo. Se muestran los dos partidos a la vez.</p></div>
       <div class="ctl">
-        <div class="seg" id="evoCh" role="group" aria-label="Cámara"><button type="button" data-v="S" class="on">Senado</button><button type="button" data-v="H">Cámara</button></div>
-        <div class="seg" id="evoMet" role="group" aria-label="Métrica"><button type="button" data-v="p" class="on">Prob. de control</button><button type="button" data-v="s">Bancas (mediana y rango 90 %)</button></div>
+        <div class="seg" id="evoCh" role="group" aria-label="Cámara" data-ia="aria-label:chamber_aria"><button type="button" data-v="S" class="on" data-i="senate">Senado</button><button type="button" data-v="H" data-i="house">Cámara</button></div>
+        <div class="seg" id="evoMet" role="group" aria-label="Métrica" data-ia="aria-label:metric_aria"><button type="button" data-v="p" class="on" data-i="m_prob">Prob. de control</button><button type="button" data-v="s" data-i="m_seats">Bancas (mediana y rango 90 %)</button></div>
       </div>
     </div>
     <div class="card">
-      <div class="leg"><span><i style="background:var(--d)"></i>Demócratas / Ind.</span><span><i style="background:var(--r)"></i>Republicanos</span></div>
-      <div class="evo"><canvas id="evoCanvas" role="img" aria-label="Evolución de la probabilidad de control y de las bancas"></canvas></div>
+      <div class="leg"><span data-i="leg_d"><i style="background:var(--d)"></i>Demócratas</span><span data-i="leg_r"><i style="background:var(--r)"></i>Republicanos</span></div>
+      <div class="evo"><canvas id="evoCanvas" role="img" aria-label="Evolución de la probabilidad de control y de las bancas" data-ia="aria-label:evo_aria"></canvas></div>
       <p class="note" id="evoNote"></p>
     </div>
   </section>
 
   <section class="block" id="carreras">
     <div class="head">
-      <div><h2>Carreras</h2><p class="hint">Tocá una fila para abrir el detalle con el mapa de condados. D/I = demócrata, o independiente cuando está marcado “Ind.”.</p></div>
+      <div><h2 data-i="races_h">Carreras</h2><p class="hint" data-i="races_hint">Tocá una fila para abrir el detalle con el mapa de condados. D/I = demócrata, o independiente cuando está marcado “Ind.”.</p></div>
     </div>
     <div class="card">
       <div class="ctl">
-        <div class="seg" id="tabOff" role="group" aria-label="Tipo de carrera"></div>
-        <input class="sbox" id="q" type="search" placeholder="Buscar estado o distrito (ej. PA-7)" aria-label="Buscar carrera" autocomplete="off">
-        <label class="chk" id="allWrap"><input type="checkbox" id="allH"> Mostrar las 435</label>
+        <div class="seg" id="tabOff" role="group" aria-label="Tipo de carrera" data-ia="aria-label:racetype_aria"></div>
+        <input class="sbox" id="q" type="search" placeholder="Buscar estado o distrito (ej. PA-7)" aria-label="Buscar carrera" data-ia="placeholder:q_ph;aria-label:q_aria" autocomplete="off">
+        <label class="chk" id="allWrap"><input type="checkbox" id="allH"> <span data-i="show435">Mostrar las 435</span></label>
       </div>
       <div class="tw"><div class="scroller" id="tscroll"><table class="rt" id="rt"></table></div></div>
-      <div class="tmeta"><span id="tcount"></span><span>Orden por defecto: carreras más reñidas primero.</span></div>
+      <div class="tmeta"><span id="tcount"></span><span data-i="defsort">Orden por defecto: carreras más reñidas primero.</span></div>
     </div>
   </section>
 
   <section class="block" id="mapas">
     <div class="head">
-      <div><h2>Mapas</h2><p class="hint">Azul = demócrata / independiente, rojo = republicano, violeta = parejo, gris claro = sin dato o sin elección. Tocá un estado o distrito para ver el detalle.</p></div>
+      <div><h2 data-i="maps_h">Mapas</h2><p class="hint" data-i="maps_hint">Azul = demócrata / independiente, rojo = republicano, violeta = parejo, gris claro = sin dato o sin elección. Tocá un estado o distrito para ver el detalle.</p></div>
     </div>
     <div class="maps">
       <div class="card">
         <div class="mh">
-          <div><h3>Senado y gobernaciones</h3><p>Por estado</p></div>
+          <div><h3 data-i="m1_h">Senado y gobernaciones</h3><p data-i="m1_p">Por estado</p></div>
           <div class="ctl">
-            <div class="seg" id="m1off" role="group" aria-label="Cargo"><button type="button" data-v="S" class="on">Senado</button><button type="button" data-v="G">Gobernaciones</button></div>
-            <select class="sel" id="m1met" aria-label="Qué colorear"></select>
+            <div class="seg" id="m1off" role="group" aria-label="Cargo" data-ia="aria-label:office_aria"><button type="button" data-v="S" class="on" data-i="senate">Senado</button><button type="button" data-v="G" data-i="governors">Gobernaciones</button></div>
+            <select class="sel" id="m1met" aria-label="Qué colorear" data-ia="aria-label:color_aria"></select>
           </div>
         </div>
         <div class="map" id="map1"></div>
@@ -78,8 +79,8 @@
       </div>
       <div class="card">
         <div class="mh">
-          <div><h3>Cámara de Representantes</h3><p>Por distrito (435)</p></div>
-          <div class="ctl"><select class="sel" id="m2met" aria-label="Qué colorear"></select></div>
+          <div><h3 data-i="m2_h">Cámara de Representantes</h3><p data-i="m2_p">Por distrito (435)</p></div>
+          <div class="ctl"><select class="sel" id="m2met" aria-label="Qué colorear" data-ia="aria-label:color_aria"></select></div>
         </div>
         <div class="map" id="map2"></div>
         <div class="lg" id="lg2"></div>
@@ -88,17 +89,17 @@
   </section>
 
   <footer class="foot">
-    <p>Los porcentajes son a dos partidos (D/I contra R) sobre el voto contado o proyectado. La proyección combina el conteo parcial con el voto de cada condado en la presidencial 2024 (base) y la calificación previa de cada carrera; los intervalos son del 90 %.</p>
-    <p>Datos: conteo de Associated Press publicado por The New York Times; proyección y modelo propios, no oficiales. Se actualiza solo cada 30 segundos. Mapas simplificados a partir de US Census / us-atlas.</p>
+    <p data-i="foot1">Los porcentajes son a dos partidos (D/I contra R) sobre el voto contado o proyectado. La proyección combina el conteo parcial con el voto de cada condado en la presidencial 2024 (base) y la calificación previa de cada carrera; los intervalos son del 90 %.</p>
+    <p data-i="foot2">Datos: conteo de Associated Press publicado por The New York Times; proyección y modelo propios, no oficiales. Se actualiza solo cada 30 segundos. Mapas simplificados a partir de US Census / us-atlas.</p>
   </footer>
 </main>
 
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Detalle de la carrera">
-  <div class="dh"><div><h2 id="dTitle"></h2><div class="m" id="dMeta"></div></div><button class="xbtn" id="dClose" type="button" aria-label="Cerrar">✕</button></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Detalle de la carrera" data-ia="aria-label:drawer_aria">
+  <div class="dh"><div><h2 id="dTitle"></h2><div class="m" id="dMeta"></div></div><button class="xbtn" id="dClose" type="button" aria-label="Cerrar" data-ia="aria-label:close_aria">✕</button></div>
   <div class="db">
     <div class="cmp" id="dCmp"></div>
-    <div class="head" style="margin:18px 0 10px"><div class="seg" id="dMode" role="group" aria-label="Qué mostrar en el mapa"></div></div>
+    <div class="head" style="margin:18px 0 10px"><div class="seg" id="dMode" role="group" aria-label="Qué mostrar en el mapa" data-ia="aria-label:showmap_aria"></div></div>
     <div class="map dmap" id="dmap"></div>
     <div class="lg" id="dLg"></div>
     <p class="note" id="dNote"></p>
@@ -106,8 +107,9 @@
   </div>
 </aside>
 
+<script src="i18n.js?v=2060"></script>
 <script src="lib/leaflet.js"></script>
 <script src="lib/chart.umd.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=2060"></script>
 </body>
 </html>
