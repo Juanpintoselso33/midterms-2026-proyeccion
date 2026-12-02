@@ -52,6 +52,9 @@ a{color:inherit}
 @media(prefers-reduced-motion:reduce){.dot{animation:none}html{scroll-behavior:auto}}
 .ibtn{background:transparent;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:6px;width:32px;height:32px;cursor:pointer;display:grid;place-items:center;flex:none}
 .ibtn:hover{background:rgba(255,255,255,.12)}
+.lang{display:flex;border:1px solid rgba(255,255,255,.25);border-radius:6px;overflow:hidden;flex:none}
+.lang button{background:none;border:0;color:#c4cbd8;padding:4px 9px;font-size:12px;cursor:pointer}
+.lang button.on{background:#fff;color:#15181f;font-weight:700}
 @media(max-width:700px){.live .lt{display:none}.live.warn .ltc,.live.err .ltc{display:inline;margin-left:6px;font-size:12px}.navl a{padding:6px 7px;font-size:12.5px}.brand span{display:none}.top .wrap{gap:8px}}
 
 /* héroe */
